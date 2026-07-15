@@ -1,0 +1,35 @@
+#video-speed-extension-overlay {
+    position: fixed;
+    top: 18%;
+    left: 50%;
+    z-index: 2147483647;
+
+    min-width: 110px;
+    padding: 14px 20px;
+
+    color: #ffffff;
+    background: rgba(20, 20, 20, 0.82);
+    border-radius: 12px;
+
+    font-family:
+            -apple-system,
+            BlinkMacSystemFont,
+            "Segoe UI",
+            sans-serif;
+    font-size: 24px;
+    font-weight: 600;
+    line-height: 1;
+    text-align: center;
+
+    opacity: 0;
+    pointer-events: none;
+    transform: translate(-50%, -10px);
+    transition:
+            opacity 150ms ease,
+            transform 150ms ease;
+}
+
+#video-speed-extension-overlay.visible {
+    opacity: 1;
+    transform: translate(-50%, 0);
+}

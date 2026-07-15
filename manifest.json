@@ -1,0 +1,29 @@
+{
+  "manifest_version": 3,
+  "name": "视频倍速增强",
+  "version": "0.1.0",
+  "description": "通过快捷键控制网页视频播放速度。",
+  "permissions": [
+    "storage",
+    "activeTab"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "视频倍速增强"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "css": [
+        "content.css"
+      ],
+      "run_at": "document_idle",
+      "all_frames": true
+    }
+  ]
+}

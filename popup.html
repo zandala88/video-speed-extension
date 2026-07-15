@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <meta
+            name="viewport"
+            content="width=device-width, initial-scale=1.0"
+    />
+    <title>视频倍速增强</title>
+    <link rel="stylesheet" href="popup.css" />
+</head>
+
+<body>
+<main class="container">
+    <header class="popup-header">
+        <h1>视频倍速增强</h1>
+        <button id="open-settings" type="button">设置</button>
+        <button id="back-to-main" type="button" hidden>返回</button>
+    </header>
+
+    <section id="main-view" class="view">
+        <div id="current-speed" class="current-speed">
+            当前：--×
+        </div>
+
+        <div class="speed-grid">
+            <button data-speed="0.5">0.5×</button>
+            <button data-speed="0.75">0.75×</button>
+            <button data-speed="1">1×</button>
+            <button data-speed="1.25">1.25×</button>
+            <button data-speed="1.5">1.5×</button>
+            <button data-speed="1.75">1.75×</button>
+            <button data-speed="2">2×</button>
+            <button data-speed="2.5">2.5×</button>
+            <button data-speed="3">3×</button>
+        </div>
+
+        <div class="custom-speed">
+            <input
+                    id="custom-speed-input"
+                    type="number"
+                    min="0.25"
+                    max="5"
+                    step="0.05"
+                    placeholder="自定义速度"
+            />
+
+            <button id="apply-custom-speed">应用</button>
+        </div>
+
+        <section class="stats" aria-label="节省时间统计">
+            <div class="stats-row">
+                <span>累计节省</span>
+                <strong id="total-saved-time">--</strong>
+            </div>
+            <div class="stats-row">
+                <span>本站节省</span>
+                <strong id="site-saved-time">--</strong>
+            </div>
+        </section>
+    </section>
+
+    <section id="settings-view" class="view" hidden>
+        <section class="shortcuts" aria-labelledby="shortcuts-title">
+            <div class="shortcuts-header">
+                <h2 id="shortcuts-title">快捷键</h2>
+                <button id="reset-shortcuts" type="button">恢复默认</button>
+            </div>
+
+            <div class="shortcut-row">
+                <span>加速</span>
+                <button type="button" data-shortcut-action="speedUp"></button>
+            </div>
+
+            <div class="shortcut-row">
+                <span>减速</span>
+                <button type="button" data-shortcut-action="slowDown"></button>
+            </div>
+
+            <div class="shortcut-row">
+                <span>恢复</span>
+                <button type="button" data-shortcut-action="reset"></button>
+            </div>
+
+            <div class="shortcut-row">
+                <span>按住临时 3×</span>
+                <button type="button" data-shortcut-action="temporary"></button>
+            </div>
+        </section>
+    </section>
+
+    <p id="status" class="status"></p>
+</main>
+
+<script src="popup.js"></script>
+</body>
+</html>
